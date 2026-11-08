@@ -7,7 +7,7 @@
 Plateforme de gestion de location de véhicules **multi-agences** : étude de cas du module
 UP ASI (Architecture des Systèmes d'Information), ESPRIT.
 
-> **Statut : Atelier 5** : entités JPA, couches Repository et Service, API REST (Spring MVC) testée avec Postman et documentée avec SpringDoc / Swagger UI.
+> **Statut : Atelier 6** : entités JPA, couches Repository et Service, API REST (Spring MVC) testée avec Postman et documentée avec SpringDoc / Swagger UI, DTO, validation et gestion centralisée des erreurs.
 
 ## 1. Objectifs du projet
 
@@ -193,8 +193,72 @@ l'atelier sont dans [docs/api-notes.md](docs/api-notes.md).
 
 ## 7. DTO, validation et gestion centralisée des erreurs (Atelier 6)
 
-- **DTO** (`web/dto`) : un `…Request` (entrée, avec les contraintes) et un `…Response` (sortie) par entité, en `record`. Les associations passent par des identifiants (`agenceId`, `vehiculeId`, `equipementIds`…), les entités JPA ne sortent plus de l'API. Un contrat accepte une liste `paiements` à la création.
-- **Mappers** (`mapper`) : un `@Component` par entité (`toResponse`, `toEntity`, `updateEntity`).
-- **Services** : prennent un `…Request` et renvoient un `…Response`; les associations sont résolues par identifiant (404 si absent).
-- **Validation** : `spring-boot-starter-validation`, annotations Bean Validation (`@NotBlank`, `@Size`, `@Email`, `@Pattern`, `@PositiveOrZero`, `@PastOrPresent`, `@Valid`…) sur les DTO, `@Valid` dans les contrôleurs.
-- **Erreurs** : `exception/GlobalExceptionHandler` (`@RestControllerAdvice`) renvoie un `ErrorResponse` (`statut`, `erreur`, `message`, `champs`, `chemin`, `horodatage`) : 400 (validation, JSON illisible, paramètre incorrect), 404, 409 (unicité ou référence) et 500.
+Captures : [docs/atelier6/](docs/atelier6/).
+
+### 7.1 Utilisation des DTO
+
+Avant, les contrôleurs recevaient et renvoyaient directement les entités JPA. Désormais, toutes les
+réponses (et toutes les entrées) passent par des DTO.
+
+- **DTO** (`web/dto`) : pour chaque entité, un `…Request` (entrée, avec ses contraintes) et un
+  `…Response` (sortie), écrits en `record`. Les associations sont exprimées par des identifiants
+  (`agenceId`, `vehiculeId`, `clientId`, `reservationId`, `equipementIds`) : les entités JPA ne sortent plus
+  de l'API. Un contrat peut recevoir une liste `paiements` à la création et les renvoie dans sa réponse.
+- **Mappers** (`mapper`) : un `@Component` par entité avec `toResponse`, `toEntity` et `updateEntity`
+  (copie des champs simples).
+- **Services** : prennent un `…Request` et renvoient un `…Response`. Les associations sont résolues par
+  identifiant dans le service ; un identifiant inconnu donne un 404.
+- **Contrôleurs** : signatures en `…Request` / `…Response`, `@Valid` sur chaque `@RequestBody`.
+
+![DTO d'entrée ClientRequest](docs/atelier6/01-DTO-entree-ClientRequest.png)
+![Mapper ClientMapper](docs/atelier6/04-Mapper-ClientMapper.png)
+![Service ClientServiceImpl](docs/atelier6/06-Service-ClientServiceImpl.png)
+![Contrôleur ClientController](docs/atelier6/08-Controleur-ClientController-1.png)
+
+Exécution : création d'un client, puis lecture d'un contrat avec ses paiements, en DTO.
+
+![Création et lecture d'un client](docs/atelier6/10-Execution-client-DTO.png)
+![Véhicule et contrat avec ses paiements](docs/atelier6/11-Execution-vehicule-contrat-paiements.png)
+
+### 7.2 Validation et gestion centralisée des erreurs
+
+- **Dépendance** : `spring-boot-starter-validation` dans le `pom.xml`.
+- **Contrôles de saisie** sur les DTO d'entrée (Bean Validation) : `@NotBlank`, `@NotNull`, `@Size`,
+  `@Email`, `@Pattern` (téléphone), `@PositiveOrZero` / `@Positive`, `@Digits`, `@PastOrPresent`, `@Valid`
+  pour les paiements imbriqués d'un contrat. La cohérence des dates (fin avant début) reste vérifiée
+  dans le service.
+- **`exception/GlobalExceptionHandler`** (`@RestControllerAdvice`) : une seule classe pour tous les
+  contrôleurs, qui renvoie un `ErrorResponse` (`statut`, `erreur`, `message`, `champs`, `chemin`,
+  `horodatage`).
+
+| Cas | Statut |
+|---|---|
+| Données invalides (`@Valid`), détail champ par champ dans `champs` | 400 |
+| JSON illisible, date ou valeur d'énumération incorrecte, paramètre de type incorrect | 400 |
+| Règle métier (`IllegalArgumentException`, dates incohérentes) | 400 |
+| Ressource ou association introuvable (`ResourceNotFoundException`) | 404 |
+| Route inexistante | 404 |
+| Méthode non autorisée (ex. `POST /paiements`) | 405 |
+| Type de contenu non JSON | 415 |
+| Doublon (e-mail, immatriculation…) ou ressource encore référencée | 409 |
+| Erreur inattendue (journalisée, message générique) | 500 |
+
+![Dépendance de validation](docs/atelier6/12-Validation-dependance-pom.png)
+![Contrôles sur VehiculeRequest](docs/atelier6/13-Validation-VehiculeRequest.png)
+![GlobalExceptionHandler](docs/atelier6/16-Erreurs-GlobalExceptionHandler-1.png)
+![Client invalide : 400 avec les erreurs par champ](docs/atelier6/18-Test-client-invalide-400.png)
+![404, 400 et 409](docs/atelier6/20-Test-404-400-409.png)
+![405, 404 et 415](docs/atelier6/21-Test-405-404-415.png)
+
+### 7.3 Vérifications
+
+- Collection Postman mise à jour pour les DTO (associations par identifiant) : 84 requêtes, 118
+  assertions, 0 échec, exécutée avec Newman contre la base Docker `autoloc-mysql`.
+- `mvn test` : le contexte Spring démarre avec les nouveaux DTO, mappers, services et gestionnaire
+  d'erreurs (1 test, 0 échec).
+
+![Newman : 84 requêtes, 118 assertions, 0 échec](docs/atelier6/22-Newman-collection-84-requetes.png)
+![mvn test](docs/atelier6/23-mvn-test.png)
+
+Note : le conteneur `autoloc-mysql` est un MySQL 8 : avec le pilote MariaDB, ajouter
+`allowPublicKeyRetrieval=true` à l'URL JDBC (usage local uniquement).
