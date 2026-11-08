@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.VehiculeResponse;
+import tn.esprit.autoloc.web.dto.VehiculeRequest;
 import tn.esprit.autoloc.service.IVehiculeService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class VehiculeController {
     @Operation(summary = "Lister les véhicules")
     @ApiResponse(responseCode = "200", description = "Liste des véhicules")
     @GetMapping
-    public List<Vehicule> findAll() {
+    public List<VehiculeResponse> findAll() {
         return vehiculeService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class VehiculeController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @GetMapping("/{id}")
-    public Vehicule findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public VehiculeResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return vehiculeService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
+    public VehiculeResponse create(@Valid @RequestBody VehiculeRequest vehicule) {
         return vehiculeService.create(vehicule);
     }
 
@@ -50,7 +52,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @PutMapping("/{id}")
-    public Vehicule update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Vehicule vehicule) {
+    public VehiculeResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody VehiculeRequest vehicule) {
         return vehiculeService.update(id, vehicule);
     }
 

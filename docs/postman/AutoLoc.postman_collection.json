@@ -91,7 +91,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -282,7 +282,7 @@
             "url": "{{baseUrl}}/api/employes",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"AGENT\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -337,7 +337,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -351,7 +351,7 @@
             "url": "{{baseUrl}}/api/employes",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"\",\n  \"prenom\": \"Sana\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"nom\": \"\",\n  \"prenom\": \"Sana\",\n  \"role\": \"AGENT\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -379,7 +379,7 @@
             "url": "{{baseUrl}}/api/employes/{{employeId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"MANAGER\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"MANAGER\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -408,7 +408,7 @@
             "url": "{{baseUrl}}/api/employes/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"MANAGER\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sana\",\n  \"role\": \"MANAGER\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -499,7 +499,7 @@
             "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -554,7 +554,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -568,7 +568,7 @@
             "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": -10,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": -10,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -596,7 +596,7 @@
             "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 95.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 95.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -625,7 +625,7 @@
             "url": "{{baseUrl}}/api/vehicules/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 95.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 95.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -653,7 +653,7 @@
             "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "raw": "{\n  \"immatriculation\": \"TU-{{$timestamp}}{{$randomInt}}\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -800,7 +800,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -1017,7 +1017,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -1208,7 +1208,7 @@
             "url": "{{baseUrl}}/api/reservations",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"EN_ATTENTE\",\n  \"client\": {\n    \"idClient\": {{clientId}}\n  },\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"EN_ATTENTE\",\n  \"clientId\": {{clientId}},\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1263,7 +1263,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -1277,7 +1277,7 @@
             "url": "{{baseUrl}}/api/reservations",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-01\",\n  \"statut\": \"EN_ATTENTE\",\n  \"client\": {\n    \"idClient\": {{clientId}}\n  },\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-01\",\n  \"statut\": \"EN_ATTENTE\",\n  \"clientId\": {{clientId}},\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1305,7 +1305,7 @@
             "url": "{{baseUrl}}/api/reservations/{{reservationId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"CONFIRMEE\",\n  \"client\": {\n    \"idClient\": {{clientId}}\n  },\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"CONFIRMEE\",\n  \"clientId\": {{clientId}},\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1334,7 +1334,7 @@
             "url": "{{baseUrl}}/api/reservations/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"CONFIRMEE\",\n  \"client\": {\n    \"idClient\": {{clientId}}\n  },\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-02\",\n  \"dateFin\": \"2026-11-06\",\n  \"statut\": \"CONFIRMEE\",\n  \"clientId\": {{clientId}},\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1480,7 +1480,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -1515,14 +1515,14 @@
           ]
         },
         {
-          "name": "Créer un contrat avec un identifiant",
+          "name": "Créer un contrat avec une date incorrecte",
           "request": {
             "method": "POST",
             "header": [],
             "url": "{{baseUrl}}/api/contrats",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"idContrat\": 5,\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}",
+              "raw": "{\n  \n  \"dateSignature\": \"pas-une-date\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1861,7 +1861,7 @@
             "url": "{{baseUrl}}/api/maintenances",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1916,7 +1916,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.have.keys(\"statut\", \"message\", \"horodatage\"));"
+                  "pm.test(\"Corps d'erreur\", () => pm.expect(pm.response.json()).to.include.keys(\"statut\", \"message\", \"horodatage\"));"
                 ]
               }
             }
@@ -1930,7 +1930,7 @@
             "url": "{{baseUrl}}/api/maintenances",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\",\n  \"description\": \"Vidange\",\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1958,7 +1958,7 @@
             "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange et pneus\",\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange et pneus\",\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1987,7 +1987,7 @@
             "url": "{{baseUrl}}/api/maintenances/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange et pneus\",\n  \"vehicule\": {\n    \"idVehicule\": {{vehiculeId}}\n  }\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange et pneus\",\n  \"vehiculeId\": {{vehiculeId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"

@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.web.dto.EquipementResponse;
+import tn.esprit.autoloc.web.dto.EquipementRequest;
 import tn.esprit.autoloc.service.IEquipementService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class EquipementController {
     @Operation(summary = "Lister les équipements")
     @ApiResponse(responseCode = "200", description = "Liste des équipements")
     @GetMapping
-    public List<Equipement> findAll() {
+    public List<EquipementResponse> findAll() {
         return equipementService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class EquipementController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Équipement trouvé"),
             @ApiResponse(responseCode = "404", description = "Équipement introuvable")})
     @GetMapping("/{id}")
-    public Equipement findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public EquipementResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return equipementService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class EquipementController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {
+    public EquipementResponse create(@Valid @RequestBody EquipementRequest equipement) {
         return equipementService.create(equipement);
     }
 
@@ -50,7 +52,7 @@ public class EquipementController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Équipement introuvable")})
     @PutMapping("/{id}")
-    public Equipement update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Equipement equipement) {
+    public EquipementResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody EquipementRequest equipement) {
         return equipementService.update(id, equipement);
     }
 

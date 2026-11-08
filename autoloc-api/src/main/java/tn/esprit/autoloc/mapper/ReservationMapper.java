@@ -1,0 +1,33 @@
+package tn.esprit.autoloc.mapper;
+
+import org.springframework.stereotype.Component;
+import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.web.dto.ReservationRequest;
+import tn.esprit.autoloc.web.dto.ReservationResponse;
+
+@Component
+public class ReservationMapper {
+
+    public ReservationResponse toResponse(Reservation e) {
+        return new ReservationResponse(
+                e.getIdReservation(),
+                e.getDateDebut(),
+                e.getDateFin(),
+                e.getStatut(),
+                e.getVehicule() == null ? null : e.getVehicule().getIdVehicule(),
+                e.getClient() == null ? null : e.getClient().getIdClient());
+    }
+
+    /** Copie les champs simples ; les associations sont résolues par le service. */
+    public Reservation toEntity(ReservationRequest r) {
+        Reservation e = new Reservation();
+        updateEntity(e, r);
+        return e;
+    }
+
+    public void updateEntity(Reservation e, ReservationRequest r) {
+        e.setDateDebut(r.dateDebut());
+        e.setDateFin(r.dateFin());
+        e.setStatut(r.statut());
+    }
+}

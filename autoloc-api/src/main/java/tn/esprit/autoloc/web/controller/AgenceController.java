@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.web.dto.AgenceResponse;
+import tn.esprit.autoloc.web.dto.AgenceRequest;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class AgenceController {
     @Operation(summary = "Lister les agences")
     @ApiResponse(responseCode = "200", description = "Liste des agences")
     @GetMapping
-    public List<Agence> findAll() {
+    public List<AgenceResponse> findAll() {
         return agenceService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class AgenceController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Agence trouvée"),
             @ApiResponse(responseCode = "404", description = "Agence introuvable")})
     @GetMapping("/{id}")
-    public Agence findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public AgenceResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return agenceService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
+    public AgenceResponse create(@Valid @RequestBody AgenceRequest agence) {
         return agenceService.create(agence);
     }
 
@@ -50,7 +52,7 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Agence introuvable")})
     @PutMapping("/{id}")
-    public Agence update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Agence agence) {
+    public AgenceResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody AgenceRequest agence) {
         return agenceService.update(id, agence);
     }
 

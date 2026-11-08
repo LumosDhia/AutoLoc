@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.web.dto.ContratResponse;
+import tn.esprit.autoloc.web.dto.ContratRequest;
 import tn.esprit.autoloc.service.IContratService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class ContratController {
     @Operation(summary = "Lister les contrats")
     @ApiResponse(responseCode = "200", description = "Liste des contrats")
     @GetMapping
-    public List<Contrat> findAll() {
+    public List<ContratResponse> findAll() {
         return contratService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class ContratController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Contrat trouvé"),
             @ApiResponse(responseCode = "404", description = "Contrat introuvable")})
     @GetMapping("/{id}")
-    public Contrat findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public ContratResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return contratService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class ContratController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat create(@RequestBody Contrat contrat) {
+    public ContratResponse create(@Valid @RequestBody ContratRequest contrat) {
         return contratService.create(contrat);
     }
 
@@ -50,7 +52,7 @@ public class ContratController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Contrat introuvable")})
     @PutMapping("/{id}")
-    public Contrat update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Contrat contrat) {
+    public ContratResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody ContratRequest contrat) {
         return contratService.update(id, contrat);
     }
 

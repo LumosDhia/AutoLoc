@@ -1,52 +1,48 @@
 package tn.esprit.autoloc.service;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
-
-import java.util.List;
+import tn.esprit.autoloc.web.dto.ClientRequest;
+import tn.esprit.autoloc.web.dto.ClientResponse;
 
 @Service
 @RequiredArgsConstructor
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
-    public Client create(Client client) {
-        if (client.getIdClient() != null) {
-            throw new IllegalArgumentException("Client : l'identifiant doit être null à la création");
-        }
-        valider(client);
-        return clientRepository.save(client);
+    @Transactional
+    public ClientResponse create(ClientRequest r) {
+        Client client = clientMapper.toEntity(r);
+        return clientMapper.toResponse(clientRepository.save(client));
     }
 
     @Override
-    public Client findById(Long id) {
-        return clientRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+    @Transactional(readOnly = true)
+    public ClientResponse findById(Long id) {
+        return clientMapper.toResponse(trouver(id));
     }
 
     @Override
-    public List<Client> findAll() {
-        return clientRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<ClientResponse> findAll() {
+        return clientRepository.findAll().stream().map(clientMapper::toResponse).toList();
     }
 
     @Override
     @Transactional
-    public Client update(Long id, Client client) {
-        valider(client);
-        Client existant = findById(id);
-        existant.setNom(client.getNom());
-        existant.setPrenom(client.getPrenom());
-        existant.setEmail(client.getEmail());
-        existant.setTelephone(client.getTelephone());
-        existant.setNumPermis(client.getNumPermis());
-        existant.setDateInscription(client.getDateInscription());
-        return clientRepository.save(existant);
+    public ClientResponse update(Long id, ClientRequest r) {
+        Client client = trouver(id);
+        clientMapper.updateEntity(client, r);
+        return clientMapper.toResponse(clientRepository.save(client));
     }
 
     @Override
@@ -57,13 +53,7 @@ public class ClientServiceImpl implements IClientService {
         clientRepository.deleteById(id);
     }
 
-    private void valider(Client client) {
-        if (estVide(client.getNom()) || estVide(client.getPrenom()) || estVide(client.getEmail())) {
-            throw new IllegalArgumentException("Le nom, le prénom et l'e-mail du client sont obligatoires");
-        }
-    }
-
-    private static boolean estVide(String valeur) {
-        return valeur == null || valeur.isBlank();
+    private Client trouver(Long id) {
+        return clientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
 }
