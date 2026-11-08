@@ -1,18 +1,19 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.web.dto.ContratRequest;
+import tn.esprit.autoloc.web.dto.ContratResponse;
 
 import java.util.List;
 
 public interface IContratService {
 
-    Contrat create(Contrat contrat);
+    ContratResponse create(ContratRequest request);
 
-    Contrat findById(Long id);
+    ContratResponse findById(Long id);
 
-    List<Contrat> findAll();
+    List<ContratResponse> findAll();
 
-    Contrat update(Long id, Contrat contrat);
+    ContratResponse update(Long id, ContratRequest request);
 
     void deleteById(Long id);
 }

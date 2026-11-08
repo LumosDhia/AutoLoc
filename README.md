@@ -190,3 +190,11 @@ contrôleurs, enrichie par `OpenApiConfig` et les annotations `@Tag`, `@Operatio
 
 Toutes les captures, le tableau des endpoints, les annotations Jackson et les réponses de
 l'atelier sont dans [docs/api-notes.md](docs/api-notes.md).
+
+## 7. DTO, validation et gestion centralisée des erreurs (Atelier 6)
+
+- **DTO** (`web/dto`) : un `…Request` (entrée, avec les contraintes) et un `…Response` (sortie) par entité, en `record`. Les associations passent par des identifiants (`agenceId`, `vehiculeId`, `equipementIds`…), les entités JPA ne sortent plus de l'API. Un contrat accepte une liste `paiements` à la création.
+- **Mappers** (`mapper`) : un `@Component` par entité (`toResponse`, `toEntity`, `updateEntity`).
+- **Services** : prennent un `…Request` et renvoient un `…Response`; les associations sont résolues par identifiant (404 si absent).
+- **Validation** : `spring-boot-starter-validation`, annotations Bean Validation (`@NotBlank`, `@Size`, `@Email`, `@Pattern`, `@PositiveOrZero`, `@PastOrPresent`, `@Valid`…) sur les DTO, `@Valid` dans les contrôleurs.
+- **Erreurs** : `exception/GlobalExceptionHandler` (`@RestControllerAdvice`) renvoie un `ErrorResponse` (`statut`, `erreur`, `message`, `champs`, `chemin`, `horodatage`) : 400 (validation, JSON illisible, paramètre incorrect), 404, 409 (unicité ou référence) et 500.

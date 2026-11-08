@@ -1,56 +1,70 @@
 package tn.esprit.autoloc.service;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ContratMapper;
+import tn.esprit.autoloc.mapper.PaiementMapper;
 import tn.esprit.autoloc.repository.IContratRepository;
-
-import java.util.List;
+import tn.esprit.autoloc.repository.IReservationRepository;
+import tn.esprit.autoloc.web.dto.ContratRequest;
+import tn.esprit.autoloc.web.dto.ContratResponse;
+import tn.esprit.autoloc.web.dto.PaiementRequest;
 
 @Service
 @RequiredArgsConstructor
 public class ContratServiceImpl implements IContratService {
 
     private final IContratRepository contratRepository;
+    private final ContratMapper contratMapper;
+    private final IReservationRepository reservationRepository;
+    private final PaiementMapper paiementMapper;
 
     @Override
-    public Contrat create(Contrat contrat) {
-        if (contrat.getIdContrat() != null) {
-            throw new IllegalArgumentException("Contrat : l'identifiant doit être null à la création");
+    @Transactional
+    public ContratResponse create(ContratRequest r) {
+        Contrat contrat = contratMapper.toEntity(r);
+        contrat.setReservation(resoudreReservation(r.reservationId()));
+        if (r.paiements() != null) {
+            for (PaiementRequest p : r.paiements()) {
+                Paiement paiement = paiementMapper.toEntity(p);
+                paiement.setContrat(contrat);
+                contrat.getPaiements().add(paiement);
+            }
         }
-        valider(contrat);
-        return contratRepository.save(contrat);
+        return contratMapper.toResponse(contratRepository.save(contrat));
     }
 
     @Override
-    public Contrat findById(Long id) {
-        return contratRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    @Transactional(readOnly = true)
+    public ContratResponse findById(Long id) {
+        return contratMapper.toResponse(trouver(id));
     }
 
     @Override
-    public List<Contrat> findAll() {
-        return contratRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<ContratResponse> findAll() {
+        return contratRepository.findAll().stream().map(contratMapper::toResponse).toList();
     }
 
     @Override
     @Transactional
-    public Contrat update(Long id, Contrat contrat) {
-        valider(contrat);
-        Contrat existant = findById(id);
-        existant.setDateSignature(contrat.getDateSignature());
-        existant.setMontantTotal(contrat.getMontantTotal());
-        existant.setReservation(contrat.getReservation());
-        existant.setValide(contrat.isValide());
-        return contratRepository.save(existant);
+    public ContratResponse update(Long id, ContratRequest r) {
+        Contrat contrat = trouver(id);
+        contratMapper.updateEntity(contrat, r);
+        contrat.setReservation(resoudreReservation(r.reservationId()));
+        return contratMapper.toResponse(contratRepository.save(contrat));
     }
 
     @Override
     @Transactional
     public void deleteById(Long id) {
-        Contrat contrat = findById(id);
+        Contrat contrat = trouver(id);
         // la reservation chargee pointe encore vers le contrat : on rompt le lien avant la suppression
         if (contrat.getReservation() != null) {
             contrat.getReservation().setContrat(null);
@@ -58,9 +72,14 @@ public class ContratServiceImpl implements IContratService {
         contratRepository.delete(contrat);
     }
 
-    private void valider(Contrat contrat) {
-        if (contrat.getMontantTotal() != null && contrat.getMontantTotal().signum() < 0) {
-            throw new IllegalArgumentException("Le montant total ne peut pas être négatif");
+    private Contrat trouver(Long id) {
+        return contratRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    }
+
+    private Reservation resoudreReservation(Long id) {
+        if (id == null) {
+            return null;
         }
+        return reservationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
     }
 }

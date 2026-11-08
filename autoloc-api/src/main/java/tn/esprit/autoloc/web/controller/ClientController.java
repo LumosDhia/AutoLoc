@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.ClientResponse;
+import tn.esprit.autoloc.web.dto.ClientRequest;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class ClientController {
     @Operation(summary = "Lister les clients")
     @ApiResponse(responseCode = "200", description = "Liste des clients")
     @GetMapping
-    public List<Client> findAll() {
+    public List<ClientResponse> findAll() {
         return clientService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class ClientController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Client trouvé"),
             @ApiResponse(responseCode = "404", description = "Client introuvable")})
     @GetMapping("/{id}")
-    public Client findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public ClientResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return clientService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class ClientController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody Client client) {
+    public ClientResponse create(@Valid @RequestBody ClientRequest client) {
         return clientService.create(client);
     }
 
@@ -50,7 +52,7 @@ public class ClientController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Client introuvable")})
     @PutMapping("/{id}")
-    public Client update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Client client) {
+    public ClientResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody ClientRequest client) {
         return clientService.update(id, client);
     }
 

@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.web.dto.EmployeResponse;
+import tn.esprit.autoloc.web.dto.EmployeRequest;
 import tn.esprit.autoloc.service.IEmployeService;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class EmployeController {
     @Operation(summary = "Lister les employés")
     @ApiResponse(responseCode = "200", description = "Liste des employés")
     @GetMapping
-    public List<Employe> findAll() {
+    public List<EmployeResponse> findAll() {
         return employeService.findAll();
     }
 
@@ -32,7 +34,7 @@ public class EmployeController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Employé trouvé"),
             @ApiResponse(responseCode = "404", description = "Employé introuvable")})
     @GetMapping("/{id}")
-    public Employe findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public EmployeResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return employeService.findById(id);
     }
 
@@ -41,7 +43,7 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
+    public EmployeResponse create(@Valid @RequestBody EmployeRequest employe) {
         return employeService.create(employe);
     }
 
@@ -50,7 +52,7 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Employé introuvable")})
     @PutMapping("/{id}")
-    public Employe update(@Parameter(description = "Identifiant") @PathVariable Long id, @RequestBody Employe employe) {
+    public EmployeResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody EmployeRequest employe) {
         return employeService.update(id, employe);
     }
 
