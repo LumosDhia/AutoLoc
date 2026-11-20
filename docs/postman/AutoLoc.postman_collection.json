@@ -2046,6 +2046,584 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Affectations (Atelier 7)",
+      "item": [
+        {
+          "name": "Préparer : client au nom unique",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"{{a7Prenom}}\",\n  \"email\": \"a7{{$timestamp}}{{$randomInt}}@mail.tn\",\n  \"telephone\": \"22000000\",\n  \"numPermis\": \"A7{{$timestamp}}{{$randomInt}}\",\n  \"dateInscription\": \"2026-11-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"a7Prenom\", \"Sarra\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7ClientId\", pm.response.json().idClient);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Préparer : réservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{a7DateDebut}}\",\n  \"dateFin\": \"{{a7DateFin}}\",\n  \"statut\": \"EN_ATTENTE\",\n  \"vehiculeId\": {{vehiculeId}},\n  \"clientId\": {{clientId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// période unique pour retrouver la réservation par ses dates",
+                  "const d = new Date(Date.UTC(2030, 0, 1) + Math.floor(Math.random() * 3000) * 86400000);",
+                  "const f = new Date(d.getTime() + 4 * 86400000);",
+                  "pm.environment.set(\"a7DateDebut\", d.toISOString().slice(0, 10));",
+                  "pm.environment.set(\"a7DateFin\", f.toISOString().slice(0, 10));",
+                  "pm.environment.set(\"a7DateSignature\", new Date(d.getTime() - 86400000).toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7ReservationId\", pm.response.json().idReservation);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Préparer : équipement",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/equipements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"Siège bébé\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7EquipementId\", pm.response.json().idEquipement);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Préparer : second véhicule",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"A7-{{$timestamp}}\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": {{agenceId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7VehiculeId\", pm.response.json().idVehicule);",
+                  "pm.environment.set(\"a7Immatriculation\", pm.response.json().immatriculation);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Préparer : maintenance en cours",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/maintenances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{a7Aujourdhui}}\",\n  \"dateFin\": \"{{a7Aujourdhui}}\",\n  \"description\": \"{{a7Description}}\",\n  \"vehiculeId\": {{vehiculeId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"a7Aujourdhui\", new Date().toISOString().slice(0, 10));",
+                  "pm.environment.set(\"a7Description\", \"Révision A7 \" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7MaintenanceId\", pm.response.json().idMaintenance);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Préparer : contrat sans réservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"{{a7DateSignature}}\",\n  \"montantTotal\": 320.0,\n  \"valide\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"a7ContratId\", pm.response.json().idContrat);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Affecter une réservation à un client",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{a7ReservationId}}/affecter-client?nom=Trabelsi&prenom={{a7Prenom}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Client affecté\", () => pm.expect(pm.response.json().clientId).to.eql(Number(pm.environment.get(\"a7ClientId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Affecter à un client inexistant",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{a7ReservationId}}/affecter-client?nom=Inconnu&prenom=Personne"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Affecter sans prénom",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{a7ReservationId}}/affecter-client?nom=Trabelsi"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Affecter un équipement à un véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/{{a7EquipementId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Équipement présent\", () => pm.expect(pm.response.json().equipementIds).to.include(Number(pm.environment.get(\"a7EquipementId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Affecter deux fois le même équipement",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/{{a7EquipementId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Affecter un équipement inexistant",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Affecter une maintenance à un véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/affecter-maintenance?description={{a7Description}}&immatriculation={{a7Immatriculation}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Bon véhicule\", () => pm.expect(pm.response.json().idVehicule).to.eql(Number(pm.environment.get(\"a7VehiculeId\"))));",
+                  "pm.test(\"Statut MAINTENANCE\", () => pm.expect(pm.response.json().statut).to.eql(\"MAINTENANCE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Vérifier la maintenance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/maintenances/{{a7MaintenanceId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Maintenance rattachée\", () => pm.expect(pm.response.json().vehiculeId).to.eql(Number(pm.environment.get(\"a7VehiculeId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Affecter à une immatriculation inconnue",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/affecter-maintenance?description={{a7Description}}&immatriculation=XX-000"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Affecter un contrat à une réservation",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats/affecter-reservation?dateSignature={{a7DateSignature}}&dateDebut={{a7DateDebut}}&dateFin={{a7DateFin}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Bon contrat\", () => pm.expect(pm.response.json().idContrat).to.eql(Number(pm.environment.get(\"a7ContratId\"))));",
+                  "pm.test(\"Réservation liée\", () => pm.expect(pm.response.json().reservationId).to.eql(Number(pm.environment.get(\"a7ReservationId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Vérifier la réservation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{a7ReservationId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Contrat visible\", () => pm.expect(pm.response.json().contratId).to.eql(Number(pm.environment.get(\"a7ContratId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Réaffecter (plus de contrat libre)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats/affecter-reservation?dateSignature={{a7DateSignature}}&dateDebut={{a7DateDebut}}&dateFin={{a7DateFin}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Date invalide",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats/affecter-reservation?dateSignature=hier&dateDebut={{a7DateDebut}}&dateFin={{a7DateFin}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Créer une réservation et son contrat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/avec-contrat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2030-06-01\",\n  \"dateFin\": \"2030-06-04\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": {{vehiculeId}},\n  \"clientId\": {{a7ClientId}},\n  \"dateSignature\": \"2030-05-31\",\n  \"valide\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Contrat créé\", () => pm.expect(r.contratId).to.be.a(\"number\"));",
+                  "pm.environment.set(\"a7ReservationAvecContratId\", r.idReservation);",
+                  "pm.environment.set(\"a7ContratAssocieId\", r.contratId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Vérifier le contrat associé",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats/{{a7ContratAssocieId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Lié à la réservation\", () => pm.expect(pm.response.json().reservationId).to.eql(Number(pm.environment.get(\"a7ReservationAvecContratId\"))));",
+                  "pm.test(\"Montant calculé (3 jours)\", () => pm.expect(pm.response.json().montantTotal).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Créer avec des données invalides",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/avec-contrat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2030-06-01\",\n  \"statut\": \"CONFIRMEE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Champs signalés\", () => pm.expect(pm.response.json().champs).to.have.property(\"dateSignature\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Date de fin avant la date de début",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/avec-contrat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2030-06-10\",\n  \"dateFin\": \"2030-06-01\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": {{vehiculeId}},\n  \"clientId\": {{a7ClientId}},\n  \"dateSignature\": \"2030-05-31\",\n  \"valide\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
