@@ -5,6 +5,6 @@ scripts:
   - type: afterResponse
     code: |-
       pm.test("Statut 404", () => pm.response.to.have.status(404));
-      pm.test("Corps d'erreur", () => pm.expect(pm.response.json()).to.have.keys("statut", "message", "horodatage"));
+      pm.test("Corps d'erreur", () => pm.expect(pm.response.json()).to.include.keys("statut", "message", "horodatage"));
     language: text/javascript
 order: 4000

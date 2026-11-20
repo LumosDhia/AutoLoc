@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reservations/avec-contrat"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "2030-06-01",
+      "statut": "CONFIRMEE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 400", () => pm.response.to.have.status(400));
+      pm.test("Champs signalés", () => pm.expect(pm.response.json().champs).to.have.property("dateSignature"));
+    language: text/javascript
+order: 22000

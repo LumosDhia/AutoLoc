@@ -28,3 +28,33 @@ values:
     value: ''
   - key: maintenanceId
     value: ''
+  - key: a7Prenom
+    value: ''
+  - key: a7ClientId
+    value: ''
+  - key: a7DateDebut
+    value: ''
+  - key: a7DateFin
+    value: ''
+  - key: a7DateSignature
+    value: ''
+  - key: a7ReservationId
+    value: ''
+  - key: a7EquipementId
+    value: ''
+  - key: a7VehiculeId
+    value: ''
+  - key: a7Immatriculation
+    value: ''
+  - key: a7Aujourdhui
+    value: ''
+  - key: a7Description
+    value: ''
+  - key: a7MaintenanceId
+    value: ''
+  - key: a7ContratId
+    value: ''
+  - key: a7ReservationAvecContratId
+    value: ''
+  - key: a7ContratAssocieId
+    value: ''

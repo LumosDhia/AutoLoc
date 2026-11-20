@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reservations/avec-contrat"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "2030-06-10",
+      "dateFin": "2030-06-01",
+      "statut": "CONFIRMEE",
+      "vehiculeId": {{vehiculeId}},
+      "clientId": {{a7ClientId}},
+      "dateSignature": "2030-05-31",
+      "valide": true
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 400", () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 23000
