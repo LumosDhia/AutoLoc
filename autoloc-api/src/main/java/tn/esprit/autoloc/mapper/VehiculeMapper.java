@@ -4,13 +4,13 @@ import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.web.dto.VehiculeRequest;
-import tn.esprit.autoloc.web.dto.VehiculeResponse;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 
 @Component
 public class VehiculeMapper {
 
-    public VehiculeResponse toResponse(Vehicule e) {
-        return new VehiculeResponse(
+    public VehiculeDTO toResponse(Vehicule e) {
+        return new VehiculeDTO(
                 e.getIdVehicule(),
                 e.getImmatriculation(),
                 e.getMarque(),

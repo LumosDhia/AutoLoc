@@ -9,7 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.web.dto.VehiculeResponse;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeRequest;
 import tn.esprit.autoloc.service.IVehiculeService;
 
@@ -26,7 +26,7 @@ public class VehiculeController {
     @Operation(summary = "Lister les véhicules")
     @ApiResponse(responseCode = "200", description = "Liste des véhicules")
     @GetMapping
-    public List<VehiculeResponse> findAll() {
+    public List<VehiculeDTO> findAll() {
         return vehiculeService.findAll();
     }
 
@@ -34,7 +34,7 @@ public class VehiculeController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @GetMapping("/{id}")
-    public VehiculeResponse findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public VehiculeDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return vehiculeService.findById(id);
     }
 
@@ -43,7 +43,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public VehiculeResponse create(@Valid @RequestBody VehiculeRequest vehicule) {
+    public VehiculeDTO create(@Valid @RequestBody VehiculeRequest vehicule) {
         return vehiculeService.create(vehicule);
     }
 
@@ -52,7 +52,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @PutMapping("/{id}")
-    public VehiculeResponse update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody VehiculeRequest vehicule) {
+    public VehiculeDTO update(@Parameter(description = "Identifiant") @PathVariable Long id, @Valid @RequestBody VehiculeRequest vehicule) {
         return vehiculeService.update(id, vehicule);
     }
 
@@ -63,5 +63,24 @@ public class VehiculeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         vehiculeService.deleteById(id);
+    }
+
+    // ----- Atelier 7 : affectations
+
+    @Operation(summary = "Affecter un équipement à un véhicule")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Équipement affecté"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable"),
+            @ApiResponse(responseCode = "409", description = "Équipement déjà affecté")})
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public VehiculeDTO affecterVehiculeAEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterVehiculeAEquipement(idVehicule, idEquipement);
+    }
+
+    @Operation(summary = "Affecter une maintenance (par description) à un véhicule (par immatriculation)")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Maintenance affectée"),
+            @ApiResponse(responseCode = "404", description = "Maintenance ou véhicule introuvable")})
+    @PutMapping("/affecter-maintenance")
+    public VehiculeDTO affecterMaintenanceAvehicule(@RequestParam String description, @RequestParam String immatriculation) {
+        return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
     }
 }
