@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reservations"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "{{a7DateDebut}}",
+      "dateFin": "{{a7DateFin}}",
+      "statut": "EN_ATTENTE",
+      "vehiculeId": {{vehiculeId}},
+      "clientId": {{clientId}}
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // période unique pour retrouver la réservation par ses dates
+      const d = new Date(Date.UTC(2030, 0, 1) + Math.floor(Math.random() * 3000) * 86400000);
+      const f = new Date(d.getTime() + 4 * 86400000);
+      pm.environment.set("a7DateDebut", d.toISOString().slice(0, 10));
+      pm.environment.set("a7DateFin", f.toISOString().slice(0, 10));
+      pm.environment.set("a7DateSignature", new Date(d.getTime() - 86400000).toISOString().slice(0, 10));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("a7ReservationId", pm.response.json().idReservation);
+    language: text/javascript
+order: 2000

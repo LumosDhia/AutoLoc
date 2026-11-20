@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/clients"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "nom": "Trabelsi",
+      "prenom": "{{a7Prenom}}",
+      "email": "a7{{$timestamp}}{{$randomInt}}@mail.tn",
+      "telephone": "22000000",
+      "numPermis": "A7{{$timestamp}}{{$randomInt}}",
+      "dateInscription": "2026-11-20"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set("a7Prenom", "Sarra" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("a7ClientId", pm.response.json().idClient);
+    language: text/javascript
+order: 1000

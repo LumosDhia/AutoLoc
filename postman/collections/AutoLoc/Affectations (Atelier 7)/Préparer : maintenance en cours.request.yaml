@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/maintenances"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "{{a7Aujourdhui}}",
+      "dateFin": "{{a7Aujourdhui}}",
+      "description": "{{a7Description}}",
+      "vehiculeId": {{vehiculeId}}
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set("a7Aujourdhui", new Date().toISOString().slice(0, 10));
+      pm.environment.set("a7Description", "Révision A7 " + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("a7MaintenanceId", pm.response.json().idMaintenance);
+    language: text/javascript
+order: 5000

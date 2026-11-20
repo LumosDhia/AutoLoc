@@ -1,2 +1,2 @@
 $kind: collection
-description: "Atelier 5 : tests de l'API REST AutoLoc (requêtes nominales, cas 404 et 400)."
+description: "Tests de l'API REST AutoLoc : CRUD et cas 404 / 400 (Atelier 5), DTO et validation (Atelier 6), affectations entre entités (Atelier 7)."

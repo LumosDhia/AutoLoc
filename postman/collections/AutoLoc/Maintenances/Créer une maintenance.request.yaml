@@ -8,9 +8,7 @@ body:
       "dateDebut": "2026-11-10",
       "dateFin": "2026-11-12",
       "description": "Vidange",
-      "vehicule": {
-        "idVehicule": {{vehiculeId}}
-      }
+      "vehiculeId": {{vehiculeId}}
     }
 scripts:
   - type: afterResponse

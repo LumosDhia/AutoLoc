@@ -8,12 +8,8 @@ body:
       "dateDebut": "2026-11-02",
       "dateFin": "2026-11-06",
       "statut": "EN_ATTENTE",
-      "client": {
-        "idClient": {{clientId}}
-      },
-      "vehicule": {
-        "idVehicule": {{vehiculeId}}
-      }
+      "clientId": {{clientId}},
+      "vehiculeId": {{vehiculeId}}
     }
 scripts:
   - type: afterResponse

@@ -5,8 +5,8 @@ body:
   type: json
   content: |-
     {
-      "idContrat": 5,
-      "dateSignature": "2026-11-02",
+      
+      "dateSignature": "pas-une-date",
       "montantTotal": 480.0,
       "valide": true
     }

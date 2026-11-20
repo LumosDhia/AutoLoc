@@ -11,9 +11,7 @@ body:
       "categorie": "CITADINE",
       "tarifJournalier": -10,
       "statut": "DISPONIBLE",
-      "agence": {
-        "idAgence": {{agenceId}}
-      }
+      "agenceId": {{agenceId}}
     }
 scripts:
   - type: afterResponse

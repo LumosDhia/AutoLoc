@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reservations/avec-contrat"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "2030-06-01",
+      "dateFin": "2030-06-04",
+      "statut": "CONFIRMEE",
+      "vehiculeId": {{vehiculeId}},
+      "clientId": {{a7ClientId}},
+      "dateSignature": "2030-05-31",
+      "valide": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const r = pm.response.json();
+      pm.test("Contrat créé", () => pm.expect(r.contratId).to.be.a("number"));
+      pm.environment.set("a7ReservationAvecContratId", r.idReservation);
+      pm.environment.set("a7ContratAssocieId", r.contratId);
+    language: text/javascript
+order: 20000

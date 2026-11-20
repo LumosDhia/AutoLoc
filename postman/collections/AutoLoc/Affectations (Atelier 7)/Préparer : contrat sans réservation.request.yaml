@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/contrats"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateSignature": "{{a7DateSignature}}",
+      "montantTotal": 320.0,
+      "valide": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.environment.set("a7ContratId", pm.response.json().idContrat);
+    language: text/javascript
+order: 6000

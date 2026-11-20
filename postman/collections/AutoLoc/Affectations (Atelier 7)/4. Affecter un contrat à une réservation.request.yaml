@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/contrats/affecter-reservation?dateSignature={{a7DateSignature}}&dateDebut={{a7DateDebut}}&dateFin={{a7DateFin}}"
+method: PUT
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      pm.test("Bon contrat", () => pm.expect(pm.response.json().idContrat).to.eql(Number(pm.environment.get("a7ContratId"))));
+      pm.test("Réservation liée", () => pm.expect(pm.response.json().reservationId).to.eql(Number(pm.environment.get("a7ReservationId"))));
+    language: text/javascript
+order: 16000

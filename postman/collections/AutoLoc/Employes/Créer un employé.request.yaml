@@ -8,9 +8,7 @@ body:
       "nom": "Trabelsi",
       "prenom": "Sana",
       "role": "AGENT",
-      "agence": {
-        "idAgence": {{agenceId}}
-      }
+      "agenceId": {{agenceId}}
     }
 scripts:
   - type: afterResponse
