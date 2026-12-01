@@ -35,6 +35,11 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
     - [Endpoints](#endpoints-affectation)
     - [Choix de conception](#choix-affectation)
     - [Vérifications](#verifications-7)
+11. [Tâches planifiées avec @Scheduled (Atelier 8)](#atelier-8)
+    - [Les deux services planifiés](#services-planifies)
+    - [Expressions cron](#cron)
+    - [Choix de conception](#choix-scheduler)
+    - [Vérifications](#verifications-8)
 
 <a id="objectifs"></a>
 
@@ -474,5 +479,92 @@ Exemple de corps pour `POST /api/reservations/avec-contrat` (les dates sont au f
 - Collection complète exécutée avec Newman contre la base Docker `autoloc-mysql` : 107 requêtes,
   153 assertions, 0 échec (deux exécutions successives).
 - `mvn clean verify` : 1 test, 0 échec, jar construit.
+
+[↑ Sommaire](#sommaire)
+
+<a id="atelier-8"></a>
+
+## 11. Tâches planifiées avec @Scheduled (Atelier 8)
+
+Objectif : exécuter automatiquement des traitements métier à heure fixe, sans appel HTTP. La
+planification est activée par `@EnableScheduling` sur `AutolocApiApplication`, et les deux services
+se trouvent dans le paquet `tn.esprit.autoloc.scheduler`.
+
+<a id="services-planifies"></a>
+
+### Les deux services planifiés
+
+| Service | Méthode | Quand | Traitement |
+|---|---|---|---|
+| `ContratSchedulerService` | `verifierContratsArrivantAEcheance()` | Du lundi au vendredi à 7h | Identifie les contrats valides qui arrivent à échéance sous 48 heures et les signale dans les logs (contrat, réservation, date de fin, véhicule, client) |
+| `VehiculeSchedulerService` | `cloturerLocationsTerminees()` | Tous les jours à 1h | Les réservations `CONFIRMEE` dont la date de fin est passée passent à `StatutReservation.TERMINEE`, et leur véhicule redevient `DISPONIBLE` |
+
+Requêtes dérivées ajoutées aux repositories :
+
+- `IContratRepository.findByValideTrueAndReservationDateFinBetween(LocalDate debut, LocalDate fin)`
+- `IReservationRepository.findByStatutAndDateFinBefore(StatutReservation statut, LocalDate date)`
+
+<a id="cron"></a>
+
+### Expressions cron
+
+Une expression cron Spring compte six champs : seconde, minute, heure, jour du mois, mois, jour de la
+semaine. Elles sont définies dans `application.properties`, avec le fuseau `Africa/Tunis` :
+
+```properties
+autoloc.scheduler.zone=Africa/Tunis
+autoloc.scheduler.contrats-echeance.cron=0 0 7 * * MON-FRI
+autoloc.scheduler.fin-location.cron=0 0 1 * * *
+```
+
+| Expression | Lecture |
+|---|---|
+| `0 0 7 * * MON-FRI` | À 7h00:00, chaque jour du lundi au vendredi |
+| `0 0 1 * * *` | À 1h00:00, chaque jour |
+
+<a id="choix-scheduler"></a>
+
+### Choix de conception
+
+- **Échéance d'un contrat** : l'entité `Contrat` n'a pas de date de fin propre ; son échéance est la
+  date de fin de la réservation qu'il couvre. Sont retenus les contrats valides dont la réservation se
+  termine aujourd'hui, demain ou après-demain.
+- **Fin de location** : à 1h du matin, une réservation dont la date de fin est la veille ou plus
+  ancienne est terminée. Seules les réservations `CONFIRMEE` sont clôturées (une réservation
+  `ANNULEE` ou `EN_ATTENTE` n'a pas donné lieu à une location).
+- **Statut du véhicule** : il ne repasse à `DISPONIBLE` que s'il était `LOUE` ; un véhicule parti en
+  `MAINTENANCE` garde ce statut.
+- **Transactions** : les méthodes planifiées sont `@Transactional`, donc les changements de statut
+  sont enregistrés par Hibernate sans appel explicite à `save`.
+- **Testabilité** : chaque méthode planifiée appelle une méthode qui reçoit la date du jour en
+  paramètre (`identifierContratsArrivantAEcheance(LocalDate)`, `cloturerLocationsTerminees(LocalDate)`),
+  ce qui permet de la tester avec une date fixe. Les expressions cron sont des propriétés, et on peut
+  les raccourcir au lancement pour observer les deux tâches.
+
+<a id="verifications-8"></a>
+
+### Vérifications
+
+- Tests unitaires Mockito : `ContratSchedulerServiceTest` (2 tests) et `VehiculeSchedulerServiceTest`
+  (3 tests, dont le cas du véhicule en maintenance).
+- `mvn clean verify` : 6 tests, 0 échec, jar construit.
+- Exécution réelle contre la base Docker `autoloc-mysql`, avec les deux tâches toutes les 20 secondes :
+
+```bash
+java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar \
+  "--autoloc.scheduler.contrats-echeance.cron=*/20 * * * * *" \
+  "--autoloc.scheduler.fin-location.cron=10/20 * * * * *"
+```
+
+  Une réservation confirmée terminée le 30/11 est passée à `TERMINEE` et son véhicule à
+  `DISPONIBLE` ; le contrat d'une réservation se terminant le 02/12 a été signalé comme arrivant à
+  échéance sous 48 heures, sans que cette réservation soit clôturée.
+
+```text
+[Scheduler véhicules] Réservation #22 terminée, véhicule A8-FIN-31688 : DISPONIBLE
+[Scheduler véhicules] 1 location(s) clôturée(s)
+[Scheduler contrats] 1 contrat(s) arrivent à échéance sous 48 heures :
+  - contrat #30 : réservation #23, fin le 2026-12-02, véhicule A8-ECH-17900, client Ben Salah Amine
+```
 
 [↑ Sommaire](#sommaire)
