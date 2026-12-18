@@ -8,7 +8,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
-/** Homework Spring AOP : @AfterReturning avec un pointcut nommé et réutilisable. */
+/** Atelier 10 : @AfterReturning avec un pointcut nommé et réutilisable. */
 @Slf4j
 @Aspect
 @Component

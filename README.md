@@ -42,7 +42,6 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
     - [Vérifications](#verifications-8)
 12. [Keyword et JPQL (Atelier 9)](#atelier-9)
 13. [Spring AOP (Atelier 10)](#atelier-10)
-14. [Homework Spring AOP](#homework-aop)
 
 <a id="objectifs"></a>
 
@@ -598,6 +597,7 @@ jusqu'au jour atteint dans N heures.
 ## 13. Spring AOP (Atelier 10)
 
 Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf).
+Réponses de l'activité : [docs/atelier10/reponses.md](docs/atelier10/reponses.md).
 
 `@EnableAspectJAutoProxy` est posé sur la classe principale et les aspects, dans le package
 `config`, visent `execution(* tn.esprit.autoloc.service.*.*(..))`.
@@ -607,21 +607,10 @@ Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_
 | `LoggingAspect` | `@Before`, `@After` | nom de la méthode et paramètres à l'entrée, trace à la sortie |
 | `PerformanceAspect` | `@Around` | durée d'exécution, avertissement au-delà de 1000 ms |
 | `ExceptionHandlingAspect` | `@AfterThrowing` | méthode et exception levée, sans l'intercepter |
+| `ResultLoggingAspect` | `@AfterReturning` | résultat des lectures réussies, sur le pointcut nommé `lectures()` (les méthodes `find*`) |
 
 ![Journaux des aspects](docs/atelier10/logs-aop.png)
 
-[↑ Sommaire](#sommaire)
-
-<a id="homework-aop"></a>
-
-## 14. Homework Spring AOP
-
-Rendu : [docs/homework-aop/Homework_Spring_AOP_Dhia.pdf](docs/homework-aop/Homework_Spring_AOP_Dhia.pdf).
-Réponses de l'activité : [docs/homework-aop/reponses.md](docs/homework-aop/reponses.md).
-
-`ResultLoggingAspect` ajoute le cinquième type d'advice, `@AfterReturning`, sur le pointcut nommé
-`lectures()` (les méthodes `find*` des services). Il n'est déclenché que si la lecture réussit.
-
-![Journaux @AfterReturning](docs/homework-aop/logs-after.png)
+![Journaux @AfterReturning](docs/atelier10/logs-after.png)
 
 [↑ Sommaire](#sommaire)
