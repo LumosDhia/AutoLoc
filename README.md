@@ -277,7 +277,7 @@ annoté `@RestController` et `@RequestMapping("/<ressource>")`, et dépend de l'
 
 | Opération | Verbe et route | Succès | Erreurs |
 |---|---|---|---|
-| Lister | `GET /api/<ressource>` | 200 | — |
+| Lister | `GET /api/<ressource>` | 200 | - |
 | Consulter | `GET /api/<ressource>/{id}` | 200 | 404 |
 | Créer | `POST /api/<ressource>` | 201 | 400 |
 | Modifier | `PUT /api/<ressource>/{id}` | 200 | 404, 400 |
