@@ -7,9 +7,9 @@
 Plateforme de gestion de location de véhicules **multi-agences** : étude de cas du module
 UP ASI (Architecture des Systèmes d'Information), ESPRIT.
 
-> **Statut : Atelier 7** : entités JPA et associations, couches Repository et Service, API REST (Spring MVC)
+> **Statut : Atelier 10** : entités JPA et associations, couches Repository et Service, API REST (Spring MVC)
 > documentée avec SpringDoc / Swagger UI, DTO, validation, gestion centralisée des erreurs et services
-> d'affectation entre entités.
+> d'affectation entre entités, tâches planifiées et aspects Spring AOP.
 
 ## Sommaire
 
@@ -40,6 +40,7 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
     - [Expressions cron](#cron)
     - [Choix de conception](#choix-scheduler)
     - [Vérifications](#verifications-8)
+12. [Spring AOP (Atelier 10)](#atelier-10)
 
 <a id="objectifs"></a>
 
@@ -566,5 +567,24 @@ java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar \
 [Scheduler contrats] 1 contrat(s) arrivent à échéance sous 48 heures :
   - contrat #30 : réservation #23, fin le 2026-12-02, véhicule A8-ECH-17900, client Ben Salah Amine
 ```
+
+[↑ Sommaire](#sommaire)
+
+<a id="atelier-10"></a>
+
+## 12. Spring AOP (Atelier 10)
+
+Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf).
+
+`@EnableAspectJAutoProxy` est posé sur la classe principale et les aspects, dans le package
+`config`, visent `execution(* tn.esprit.autoloc.service.*.*(..))`.
+
+| Aspect | Advice | Rôle |
+|---|---|---|
+| `LoggingAspect` | `@Before`, `@After` | nom de la méthode et paramètres à l'entrée, trace à la sortie |
+| `PerformanceAspect` | `@Around` | durée d'exécution, avertissement au-delà de 1000 ms |
+| `ExceptionHandlingAspect` | `@AfterThrowing` | méthode et exception levée, sans l'intercepter |
+
+![Journaux des aspects](docs/atelier10/logs-aop.png)
 
 [↑ Sommaire](#sommaire)
