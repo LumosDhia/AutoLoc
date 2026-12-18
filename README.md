@@ -40,8 +40,9 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
     - [Expressions cron](#cron)
     - [Choix de conception](#choix-scheduler)
     - [Vérifications](#verifications-8)
-12. [Spring AOP (Atelier 10)](#atelier-10)
-13. [Homework Spring AOP](#homework-aop)
+12. [Keyword et JPQL (Atelier 9)](#atelier-9)
+13. [Spring AOP (Atelier 10)](#atelier-10)
+14. [Homework Spring AOP](#homework-aop)
 
 <a id="objectifs"></a>
 
@@ -571,9 +572,30 @@ java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar \
 
 [↑ Sommaire](#sommaire)
 
+<a id="atelier-9"></a>
+
+## 12. Keyword et JPQL (Atelier 9)
+
+Rendu : [docs/atelier9/Atelier9_Keyword_JPQL_Dhia.pdf](docs/atelier9/Atelier9_Keyword_JPQL_Dhia.pdf).
+
+| Besoin | Type | Endpoint |
+|---|---|---|
+| Contrats d'un client (nom, prénom) | keyword | `GET /recherches/contrats-client` |
+| Réservations d'un client pour un véhicule, fin entre deux dates, décroissant | keyword | `GET /recherches/reservations-client-vehicule` |
+| Agences ayant un contrat supérieur à un montant | keyword | `GET /recherches/agences-contrat-superieur` |
+| Véhicules disponibles (ville, catégorie, période) | JPQL | `GET /recherches/vehicules-disponibles` |
+| Chiffre d'affaires par agence | JPQL | `GET /recherches/chiffre-affaires-agences` |
+| Contrats arrivant à échéance sous N heures | JPQL | `GET /recherches/contrats-echeance` |
+| Top 5 des clients par nombre de réservations | JPQL | `GET /clients/top-reservations` |
+
+Les réservations ne portant qu'une date, « sous N heures » retient les fins de réservation
+jusqu'au jour atteint dans N heures.
+
+[↑ Sommaire](#sommaire)
+
 <a id="atelier-10"></a>
 
-## 12. Spring AOP (Atelier 10)
+## 13. Spring AOP (Atelier 10)
 
 Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf).
 
@@ -592,7 +614,7 @@ Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_
 
 <a id="homework-aop"></a>
 
-## 13. Homework Spring AOP
+## 14. Homework Spring AOP
 
 Rendu : [docs/homework-aop/Homework_Spring_AOP_Dhia.pdf](docs/homework-aop/Homework_Spring_AOP_Dhia.pdf).
 Réponses de l'activité : [docs/homework-aop/reponses.md](docs/homework-aop/reponses.md).

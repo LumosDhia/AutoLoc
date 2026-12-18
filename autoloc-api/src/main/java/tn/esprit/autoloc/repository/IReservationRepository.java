@@ -14,4 +14,8 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
 
     /** Réservations au statut donné dont la date de fin est passée. */
     List<Reservation> findByStatutAndDateFinBefore(StatutReservation statut, LocalDate date);
+
+    /** Atelier 9, keyword : réservations d'un client pour un véhicule, fin comprise entre deux dates. */
+    List<Reservation> findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient, Long idVehicule, LocalDate debut, LocalDate fin);
 }
