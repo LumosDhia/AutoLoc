@@ -41,6 +41,7 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
     - [Choix de conception](#choix-scheduler)
     - [Vérifications](#verifications-8)
 12. [Spring AOP (Atelier 10)](#atelier-10)
+13. [Homework Spring AOP](#homework-aop)
 
 <a id="objectifs"></a>
 
@@ -586,5 +587,19 @@ Rendu : [docs/atelier10/Atelier10_Spring_AOP_Dhia.pdf](docs/atelier10/Atelier10_
 | `ExceptionHandlingAspect` | `@AfterThrowing` | méthode et exception levée, sans l'intercepter |
 
 ![Journaux des aspects](docs/atelier10/logs-aop.png)
+
+[↑ Sommaire](#sommaire)
+
+<a id="homework-aop"></a>
+
+## 13. Homework Spring AOP
+
+Rendu : [docs/homework-aop/Homework_Spring_AOP_Dhia.pdf](docs/homework-aop/Homework_Spring_AOP_Dhia.pdf).
+Réponses de l'activité : [docs/homework-aop/reponses.md](docs/homework-aop/reponses.md).
+
+`ResultLoggingAspect` ajoute le cinquième type d'advice, `@AfterReturning`, sur le pointcut nommé
+`lectures()` (les méthodes `find*` des services). Il n'est déclenché que si la lecture réussit.
+
+![Journaux @AfterReturning](docs/homework-aop/logs-after.png)
 
 [↑ Sommaire](#sommaire)

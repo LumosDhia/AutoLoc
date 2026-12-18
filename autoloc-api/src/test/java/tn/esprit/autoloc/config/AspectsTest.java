@@ -55,4 +55,18 @@ class AspectsTest {
         org.assertj.core.api.Assertions.assertThat(sortie.getOut())
                 .contains("[@AfterThrowing] IContratService.findById(..) a levé ResourceNotFoundException");
     }
+
+    @Test
+    void afterReturningNeSeDeclencheQueSurUneLectureReussie(CapturedOutput sortie) {
+        when(repository.findAll()).thenReturn(java.util.List.of());
+        when(repository.findById(9L)).thenReturn(Optional.empty());
+        IContratService service = proxy(new ResultLoggingAspect());
+
+        service.findAll();
+        assertThrows(ResourceNotFoundException.class, () -> service.findById(9L));
+
+        org.assertj.core.api.Assertions.assertThat(sortie.getOut())
+                .contains("[@AfterReturning] IContratService.findAll() a retourné 0 élément(s)")
+                .doesNotContain("[@AfterReturning] IContratService.findById");
+    }
 }
