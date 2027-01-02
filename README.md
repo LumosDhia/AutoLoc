@@ -43,6 +43,19 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
 12. [Keyword et JPQL (Atelier 9)](#atelier-9)
 13. [Spring AOP (Atelier 10)](#atelier-10)
 
+## Interface web et démo
+
+L'application sert une interface web sur `/api/` pour lister, ajouter, modifier et supprimer.
+
+Démo publique : <https://autoloc.purplehallos.com>. Avec le profil `demo`, chaque visiteur reçoit sa propre
+base H2 en mémoire avec des données d'exemple. Ses changements ne sont visibles que par lui. La base est
+supprimée 10 minutes après la fermeture de la page, et au plus tard après 1 heure.
+
+```bash
+cd autoloc-api
+docker build -t autoloc-demo . && docker run --rm -p 8097:8080 autoloc-demo   # http://localhost:8097/api/
+```
+
 <a id="objectifs"></a>
 
 ## 1. Objectifs du projet

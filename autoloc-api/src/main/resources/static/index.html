@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoLoc</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <div class="brand">AutoLoc</div>
+    <div id="menu"></div>
+  </nav>
+  <main>
+    <header>
+      <h1 id="title"></h1>
+      <button id="add" class="primary" hidden>Add</button>
+    </header>
+    <p id="notice" role="status" hidden></p>
+    <div id="content"></div>
+  </main>
+  <aside id="demo" hidden>
+    <h2>Demo</h2>
+    <p>Try anything: add, edit, delete.</p>
+    <ul>
+      <li>Your changes are visible <strong>only to you</strong>.</li>
+      <li>Close the page and your data is deleted <span id="idle">10</span> minutes later.</li>
+      <li>It is also deleted after <strong>1 hour</strong>, even if the page stays open.</li>
+    </ul>
+    <p class="clock">Reset in <strong id="left">60:00</strong></p>
+  </aside>
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="formTitle"></h2>
+      <div id="fields"></div>
+      <p id="formError" class="error" role="alert"></p>
+      <menu>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

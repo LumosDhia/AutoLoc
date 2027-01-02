@@ -1,0 +1,20 @@
+# Public demo behind a reverse proxy on the existing "proxy-nw" network.
+services:
+  autoloc:
+    image: autoloc-demo:latest
+    container_name: autoloc
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 512m
+    pids_limit: 200
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [proxy-nw]
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "2"}
+
+networks:
+  proxy-nw:
+    external: true
