@@ -37,7 +37,7 @@ public class DemoFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        return path.equals("/") || path.matches(".*\\.(html|css|js|svg|ico|png)$");
+        return path.equals("/") || path.matches(".*\\.(html|css|js|svg|ico|png|woff2)$");
     }
 
     @Override

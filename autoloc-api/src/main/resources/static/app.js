@@ -1,7 +1,11 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const words = v => v ? v.charAt(0) + v.slice(1).toLowerCase().replaceAll('_', ' ') : '';
+// English names for the API's French enum values.
+const LABELS = { DISPONIBLE: 'Available', LOUE: 'Rented', MAINTENANCE: 'Workshop', CITADINE: 'City car', BERLINE: 'Saloon',
+  SUV: 'SUV', UTILITAIRE: 'Van', EN_ATTENTE: 'Pending', CONFIRMEE: 'Confirmed', ANNULEE: 'Cancelled', TERMINEE: 'Completed',
+  AGENT: 'Agent', MANAGER: 'Manager' };
+const words = v => LABELS[v] || v || '';
 const money = v => v == null ? '' : `${Number(v).toFixed(2)} TND`;
 
 // Field: [name, label, type, extra]. Types: text, email, date, number, bool, list of values, ref.
@@ -77,24 +81,11 @@ function display([name, , type, extra], row) {
   const v = row[name];
   if (type === 'ref') return extra.multiple ? v.map(i => refName(extra.of, i)).join(', ') : refName(extra.of, v);
   if (type === 'bool') return v ? 'Yes' : 'No';
+  if (name === 'immatriculation') return el('td', {}, el('span', { className: 'plate' }, v));
+  if (name === 'statut') return el('td', {}, el('span', { className: `chip ${v}` }, words(v)));
   if (Array.isArray(type)) return words(v);
   if (type === 'number') return money(v);
   return v;
-}
-
-async function overview() {
-  const [vehicles, reservations, clients, revenue] = await Promise.all(
-    ['vehicules', 'reservations', 'clients', 'recherches/chiffre-affaires-agences'].map(p => api(p)));
-  const stat = (label, value) => el('div', { className: 'stat' }, el('span', {}, label), el('strong', {}, String(value)));
-  return [
-    el('div', { className: 'stats' },
-      stat('Vehicles', vehicles.length),
-      stat('Available', vehicles.filter(v => v.statut === 'DISPONIBLE').length),
-      stat('Reservations', reservations.length),
-      stat('Clients', clients.length)),
-    el('h2', {}, 'Revenue by agency'),
-    table(['Agency', 'Revenue'], revenue.map(r => [r.agence, money(r.chiffreAffaires)])),
-  ];
 }
 
 async function list(key) {
@@ -119,7 +110,7 @@ async function show(key = current) {
   $('add').hidden = key === 'overview';
   for (const b of $('menu').children) b.toggleAttribute('aria-current', b.dataset.key === key);
   try {
-    const nodes = await (key === 'overview' ? overview() : list(key));
+    const nodes = await (key === 'overview' ? overviewPage() : list(key));
     if (current === key) $('content').replaceChildren(...nodes);
   } catch (e) { notice(e.message); }
 }
