@@ -63,7 +63,6 @@ td.actions { text-align:right; }
 
 .hero { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:24px; align-items:center; }
 .kicker { font-size:15px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
-.hero h3 { font-size:40px; line-height:1.02; font-weight:700; text-transform:uppercase; margin:4px 0 12px; }
 .hero p + p { margin-top:8px; }
 .links { display:flex; gap:18px; }
 .plan { background-color:#1f4e6e; background-image:linear-gradient(#ffffff14 1px, transparent 1px), linear-gradient(90deg, #ffffff14 1px, transparent 1px);
@@ -146,7 +145,6 @@ menu { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
   #menu button { width:auto; white-space:nowrap; }
   main { width:auto; padding:18px 14px 40px; }
   aside { order:-1; margin:14px 14px 0; }
-  .hero h3 { font-size:32px; }
   .road { grid-template-columns:1fr; gap:10px; }
   .road::before, .road::after { display:none; }
   .road li { flex-direction:row; text-align:left; align-items:center; gap:10px; }

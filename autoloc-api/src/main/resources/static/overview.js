@@ -20,7 +20,6 @@ function hero(agencies, vehicles) {
   return el('div', { className: 'hero' },
     el('div', {},
       el('p', { className: 'kicker' }, 'Multi-agency vehicle rental'),
-      el('h3', {}, 'Every car, every booking, every agency. One logbook.'),
       el('p', {}, `AutoLoc runs the counter of a car rental company with ${agencies.length} agencies (${cities}) and ${vehicles.length} vehicles. It records who books which car, signs the contract, takes the payment and keeps the workshop history.`),
       el('p', {}, 'Built as the Information Systems Architecture case study at ESPRIT, with Java and Spring Boot.'),
       el('p', { className: 'links' },
