@@ -1,5 +1,6 @@
 # Public demo. "autoloc-net" is internal (no internet access) and shared only with the reverse proxy:
-#   docker network create --internal autoloc-net && docker network connect autoloc-net nginx-proxy-manager
+#   docker network create --internal -o com.docker.network.bridge.gateway_mode_ipv4=isolated autoloc-net
+#   docker network connect autoloc-net nginx-proxy-manager
 services:
   autoloc:
     image: autoloc-demo:latest
