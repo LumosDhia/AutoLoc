@@ -1,6 +1,10 @@
 # AutoLoc
 
 <p align="center">
+  <img src="docs/media/logo.png" alt="AutoLoc" width="260" />
+</p>
+
+<p align="center">
   <img src="https://skillicons.dev/icons?i=java,spring,hibernate,maven,mysql,git,github,idea,postman" alt="Java, Spring, Hibernate, Maven, MySQL, Git, GitHub, IntelliJ IDEA, Postman" />
 </p>
 
@@ -50,6 +54,10 @@ L'application sert une interface web sur `/api/` pour lister, ajouter, modifier 
 Démo publique : <https://autoloc.lumosdhia.com>. Avec le profil `demo`, chaque visiteur reçoit sa propre
 base H2 en mémoire avec des données d'exemple. Ses changements ne sont visibles que par lui. La base est
 supprimée 10 minutes après la fermeture de la page, et au plus tard après 1 heure.
+
+[![Vue d'ensemble de la démo](docs/media/overview.png)](https://autoloc.lumosdhia.com)
+
+![Liste des véhicules](docs/media/vehicles.png)
 
 ```bash
 cd autoloc-api
