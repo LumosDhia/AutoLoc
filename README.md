@@ -47,7 +47,7 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
 
 L'application sert une interface web sur `/api/` pour lister, ajouter, modifier et supprimer.
 
-Démo publique : <https://autoloc.purplehallos.com>. Avec le profil `demo`, chaque visiteur reçoit sa propre
+Démo publique : <https://autoloc.lumosdhia.com>. Avec le profil `demo`, chaque visiteur reçoit sa propre
 base H2 en mémoire avec des données d'exemple. Ses changements ne sont visibles que par lui. La base est
 supprimée 10 minutes après la fermeture de la page, et au plus tard après 1 heure.
 
