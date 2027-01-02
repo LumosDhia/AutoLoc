@@ -5,7 +5,8 @@ RUN mvn -q -B dependency:go-offline
 COPY src src
 RUN mvn -q -B package -DskipTests
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:17-jre-alpine
+RUN apk upgrade --no-cache
 COPY --from=build /src/target/autoloc-api-*.jar /app.jar
 USER 10001
 EXPOSE 8080

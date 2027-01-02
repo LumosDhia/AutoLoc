@@ -31,3 +31,20 @@ jobs:
           java-version: "17"
           cache: maven
       - run: mvn -B verify
+
+  # Sends the full Maven dependency tree to GitHub so Dependabot can alert on indirect libraries.
+  dependencies:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - uses: advanced-security/maven-dependency-submission-action@v5
+        with:
+          directory: autoloc-api

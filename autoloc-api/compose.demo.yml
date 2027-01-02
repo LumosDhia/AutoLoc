@@ -1,4 +1,5 @@
-# Public demo behind a reverse proxy on the existing "proxy-nw" network.
+# Public demo. "autoloc-net" is internal (no internet access) and shared only with the reverse proxy:
+#   docker network create --internal autoloc-net && docker network connect autoloc-net nginx-proxy-manager
 services:
   autoloc:
     image: autoloc-demo:latest
@@ -8,13 +9,14 @@ services:
     tmpfs: [/tmp]
     mem_limit: 512m
     pids_limit: 200
+    cpus: 1.5
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
-    networks: [proxy-nw]
+    networks: [autoloc-net]
     logging:
       driver: json-file
       options: {max-size: 5m, max-file: "2"}
 
 networks:
-  proxy-nw:
+  autoloc-net:
     external: true
