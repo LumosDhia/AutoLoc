@@ -5,7 +5,17 @@
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,hibernate,maven,mysql,git,github,idea,postman" alt="Java, Spring, Hibernate, Maven, MySQL, Git, GitHub, IntelliJ IDEA, Postman" />
+  <b><a href="https://autoloc.lumosdhia.com">Live demo</a></b>: a multi-agency car rental platform with a Spring Boot REST API, where each visitor gets a private sandbox.
+</p>
+
+<p align="center">
+  <a href="https://github.com/LumosDhia/AutoLoc/actions/workflows/tests.yml"><img src="https://github.com/LumosDhia/AutoLoc/actions/workflows/tests.yml/badge.svg" alt="Tests" /></a>
+  <img src="https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white" alt="MariaDB" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,spring,hibernate,maven,git,github,idea,postman" alt="Java, Spring, Hibernate, Maven, Git, GitHub, IntelliJ IDEA, Postman" />
 </p>
 
 Plateforme de gestion de location de véhicules **multi-agences** : étude de cas du module
@@ -14,6 +24,8 @@ UP ASI (Architecture des Systèmes d'Information), ESPRIT.
 > **Statut : Atelier 10** : entités JPA et associations, couches Repository et Service, API REST (Spring MVC)
 > documentée avec SpringDoc / Swagger UI, DTO, validation, gestion centralisée des erreurs et services
 > d'affectation entre entités, tâches planifiées et aspects Spring AOP.
+
+[![Vue d'ensemble de la démo](docs/media/overview.png)](https://autoloc.lumosdhia.com)
 
 ## Sommaire
 
@@ -54,8 +66,6 @@ L'application sert une interface web sur `/api/` pour lister, ajouter, modifier 
 Démo publique : <https://autoloc.lumosdhia.com>. Avec le profil `demo`, chaque visiteur reçoit sa propre
 base H2 en mémoire avec des données d'exemple. Ses changements ne sont visibles que par lui. La base est
 supprimée 10 minutes après la fermeture de la page, et au plus tard après 1 heure.
-
-[![Vue d'ensemble de la démo](docs/media/overview.png)](https://autoloc.lumosdhia.com)
 
 ![Liste des véhicules](docs/media/vehicles.png)
 

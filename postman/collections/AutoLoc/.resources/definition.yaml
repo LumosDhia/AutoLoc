@@ -1,2 +1,0 @@
-$kind: collection
-description: "Tests de l'API REST AutoLoc : CRUD et cas 404 / 400 (Atelier 5), DTO et validation (Atelier 6), affectations entre entités (Atelier 7)."
